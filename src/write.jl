@@ -8,7 +8,7 @@ Write a [Tables.jl interface input](https://github.com/JuliaData/Tables.jl) to a
 Alternatively, `CSV.RowWriter` creates a row iterator, producing a csv-formatted string for each row in an input table.
 
 Supported keyword arguments include:
-* `bufsize::Int=2^22`: The length of the buffer to use when writing each csv-formatted row; default 4MB; if a row is larger than the `bufsize` an error is thrown
+* `bufsize::Int=2^22`: the size in bytes of the internal buffer used to hold a single fully-formatted csv row (all cells plus delimiters); default 4MB; if a row's serialized size exceeds `bufsize`, an error is thrown
 * `delim::Union{Char, String}=','`: a character or string to print out as the file's delimiter
 * `quotechar::Char='"'`: ascii character to use for quoting text fields that may contain delimiters or newlines
 * `openquotechar::Char`: instead of `quotechar`, use `openquotechar` and `closequotechar` to support different starting and ending quote characters
@@ -90,7 +90,7 @@ end
 Creates an iterator that produces csv-formatted strings for each row in the input table.
 
 Supported keyword arguments include:
-* `bufsize::Int=2^22`: The length of the buffer to use when writing each csv-formatted row; default 4MB; if a row is larger than the `bufsize` an error is thrown
+* `bufsize::Int=2^22`: the size in bytes of the internal buffer used to hold a single fully-formatted csv row (all cells plus delimiters); default 4MB; if a row's serialized size exceeds `bufsize`, an error is thrown
 * `delim::Union{Char, String}=','`: a character or string to print out as the file's delimiter
 * `quotechar::Char='"'`: ascii character to use for quoting text fields that may contain delimiters or newlines
 * `openquotechar::Char`: instead of `quotechar`, use `openquotechar` and `closequotechar` to support different starting and ending quote characters
